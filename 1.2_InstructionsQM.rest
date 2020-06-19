@@ -5,9 +5,13 @@ Siesta
 
 **draft**
 
-Download nc-sr-04_pbe_stringent_psml.tgz from http://www.pseudo-dojo.org/
-Download nc-sr-04_pbe_standard_psml.tgz from http://www.pseudo-dojo.org/
-untar nc-sr-04_pbe_standard_psml.tgz 
-untar nc-sr-04_pbe_stringent_psml.tgz
-verdi data psml uploadfamily nc-sr-04_pbe_stringent_psml nc-sr-04_pbe_stringent_psml.tgz "Description"
-verdi data psml uploadfamily nc-sr-04_pbe_standard_psml nc-sr-04_pbe_standard_psml.tgz "Description"
+* Download nc-sr-04_pbe_stringent_psml.tgz from http://www.pseudo-dojo.org/
+
+* Download nc-sr-04_pbe_standard_psml.tgz from http://www.pseudo-dojo.org/
+* untar nc-sr-04_pbe_standard_psml.tgz 
+
+* untar nc-sr-04_pbe_stringent_psml.tgz
+
+* verdi data psml uploadfamily nc-sr-04_pbe_stringent_psml nc-sr-04_pbe_stringent_psml.tgz "Description"
+
+* verdi data psml uploadfamily nc-sr-04_pbe_standard_psml nc-sr-04_pbe_standard_psml.tgz "Description"

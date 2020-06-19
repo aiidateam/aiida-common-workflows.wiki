@@ -1,4 +1,13 @@
-.. _InstructionsQM:
+Developers are invited to report here the set of instructions their implementation needs in order to set up all the necessary data (for instance pseudo potential), with the correct recipe (for instance name of the pseudo family to upload in the database) in order to have a working environment for their implementation. This set of instructions will become an ansible set for QuantumMobile.
 
-Set of instructions will become an ansible set for QuantumMobile.
------------------------------------------------------------------
+Siesta
+......
+
+**draft**
+
+Download nc-sr-04_pbe_stringent_psml.tgz from http://www.pseudo-dojo.org/
+Download nc-sr-04_pbe_standard_psml.tgz from http://www.pseudo-dojo.org/
+untar nc-sr-04_pbe_standard_psml.tgz 
+untar nc-sr-04_pbe_stringent_psml.tgz
+verdi data psml uploadfamily nc-sr-04_pbe_stringent_psml nc-sr-04_pbe_stringent_psml.tgz "Description"
+verdi data psml uploadfamily nc-sr-04_pbe_standard_psml nc-sr-04_pbe_standard_psml.tgz "Description"

@@ -30,7 +30,7 @@ In addition to the <Code>RelaxWorkChain, each plugin developer must implement a 
   * “fast” = return in a quick way a result that may not be reliable
   * “moderate” = reliable result (could be published), but no emphasis on convergence
   * “precise” = an high level of accuracy
-  Each plugin must implement these three protocols, but the specifications remain fully plugin-dependent. The specifications must be well documented. We have a specific section for this purpose `here <2.1_ProtocolsSpecifications>`_.
+  Each plugin must implement these three protocols, but the specifications remain fully plugin-dependent. The specifications must be well documented. We have a specific section for this purpose `here <1.1_ProtocolsSpecifications>`_.
 
 * **relaxation_type**. RelaxType, HERE NOT SURE WHAT WE WANT. At the moment we accept only attributes of RelaxType.
 
@@ -40,7 +40,7 @@ In addition to the <Code>RelaxWorkChain, each plugin developer must implement a 
 
 The `get_builder` accepts also `**kwargs` for plugin specific inputs. We allow plugin-specific inputs to `get_builder`, BUT they must be “not-required” in an environment where all the necessary data are installed in the database with the correct recipe.
 This means that an AiiDA user running in his local environment can pass, for instance, its own custom name of pseudo_family, however, in a future platform where everything will be available, the get_builder should work perfectly without any pseudo_family passed to it.
-We also identified the QuantumMobile as the environment where we want to run, at least initially, the common workflows. Therefore each plugin developer should start to think about the steps its interface requires in order to set up in the QuantumMobile all the necessary data to run the relaxation workchain without the "not-required" inputs. This set of instructions will become an ansible set for QuantumMobile. They are collected `here <2.2_InstructionsQM>`_.
+We also identified the QuantumMobile as the environment where we want to run, at least initially, the common workflows. Therefore each plugin developer should start to think about the steps its interface requires in order to set up in the QuantumMobile all the necessary data to run the relaxation workchain without the "not-required" inputs. This set of instructions will become an ansible set for QuantumMobile. They are collected `here <1.2_InstructionsQM>`_.
 With appropriate adjustments (attention to idempotency, check on the already present data, etc..) this set of instructions can become, in the future, the core of a `setup_aiida_profile` function (eventually a verdi command) that a user can run in its environment to set all the necessary data with the correct recipe and forget about "not-required" inputs. All this was decided after discussion in Issue `#4 <https://github.com/aiidateam/aiida-common-workflows/issues/4>`_
 
 To help developers, we provide a metaclass `RelaxInputsGenerator <https://github.com/aiidateam/aiida-common-workflows/blob/master/aiida_common_workflows/workflows/relax/generator.py>`_

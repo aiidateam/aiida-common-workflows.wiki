@@ -1,4 +1,4 @@
-.. _instructionsQM:
+.. _InstructionsQM:
 
 Set of instructions will become an ansible set for QuantumMobile.
 -----------------------------------------------------------------

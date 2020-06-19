@@ -92,8 +92,3 @@ Siesta
   Concerning the trashold for convergence, we implement 1.e-4 tolerance for the density matrix,
   0.03 ev/ang for forces and 0.005 ev/ang^3 for stress.
   This choice op parameters have been tested on crystal elements of the Delta test (link) and ...
-
-.. _instructionsQM:
-
-Set of instructions will become an ansible set for QuantumMobile.
------------------------------------------------------------------

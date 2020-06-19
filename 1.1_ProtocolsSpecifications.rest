@@ -1,7 +1,3 @@
-.. _ProtocolsSpecifications:
-
-Protocols specifications for each code
---------------------------------------
 Collect the specifications of the three protocols "fast", "moderate" and "precise" for each code.
 
 Siesta

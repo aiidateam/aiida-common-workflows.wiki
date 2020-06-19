@@ -15,39 +15,62 @@ Some supported optional outputs are:
 
 * **total_energy** (valid_type=Float). Total energy in eV. The total energy is not necessarily defined in a code-independent way (or with a properly defined zero). At least we should make sure that the quantity returned is such that its partial derivative with respect to the change of the coordinate i of atom j is the i-th coordinate of the force on the atom j. Also, it is important to warn the users that the energies obtained running calculations at different volumes with protocols, might not be comparable. For instance, the number of k-points might be chosen by the protocol to have a constant density of k-points in reciprocal space. Therefore, the k-point grid might depend on the volume, resulting in equations of states with discontinuities if (as it is always the case) we are not perfectly converged. (Issue `#14 <https://github.com/aiidateam/aiida-common-workflows/issues/14>`_)
 
-Therefore, each plugin developer needs to implement a WorkChain that returns the above outputs with the correct link name (at least the mandatory outputs, optionally the others). To facilitate the task, a CommonRelaxWorkChain metaclass has been produced. It sets the outputs and it requires to define the attribute `_process_class`. This attribute should contain the AiiDA process that is designed to perform the relaxation.
+Therefore, each plugin developer needs to implement a WorkChain that returns the above outputs with the correct link name (at least the mandatory outputs, optionally the others). To facilitate the task, a `CommonRelaxWorkChain <https://github.com/aiidateam/aiida-common-workflows/blob/master/aiida_common_workflows/workflows/relax/workchain.py>`_
+metaclass has been produced. It sets the outputs and it requires to define the attribute `_process_class`. This attribute should contain the AiiDA process that is designed to perform the relaxation.
 Each developer is invited to create a <Code>RelaxWorkChain, subclass of CommonRelaxWorkChain, where simply the `_process_class` and a method `convert_outputs` needs to be defined. The metaclass will take care to expose the inputs of the assigned `_process_class`, run it and check if it finished successfully. In `convert_outputs` the developer should convert the outputs produced by the selected `_process_class` into the agreed outputs.
 
 In addition to the <Code>RelaxWorkChain, each plugin developer must implement a class <Code>RelaxInputGenerator with the main purpose to create a method `get_builder` that returns a builder of <Code>RelaxWorkChain. Through `get_builder` we create the common interface among plugins, therefore the signature of this method must be the same for each <Code>RelaxInputGenerator. In details the accepted inputs of `get_builder` are the following:
 
 * **structure**. The structure to be relaxed, an AiiDA `StructureData`
 
-* **calc_engines**. A python dictionary containing the code and computational resources to use for completing the task. Some implementations might require more then one step (eventually code) to complete the relaxation and the  therefore developer should define an attribute `_calc_types` in their class that explains the schema to be passed to `calc_engines`.
+* **calc_engines**. A python dictionary containing the code and computational resources to use for completing the task. Some implementations might require more then one step (eventually code) to complete the relaxation and the developer should define an attribute `_calc_types` in their class that explains the schema to be passed to `calc_engines`.
 
 * **protocol**. With the name protocol we mean a string that summarizes a certain set of inputs of the AiiDA process to be submitted and intends to offer a desired balance of accuracy and efficiency. We agreed in Issue `#1 <https://github.com/aiidateam/aiida-common-workflows/issues/1>`_ that each plugin should support, at least, these three protocols:
 
   * “fast” = return in a quick way a result that may not be reliable
   * “moderate” = reliable result (could be published), but no emphasis on convergence
   * “precise” = an high level of accuracy
-  Each plugin must implement these three protocols, but the specifications remain fully plugin-dependent. The specifications must be well documented. And we have a specific section here for this purpose.
+  Each plugin must implement these three protocols, but the specifications remain fully plugin-dependent. The specifications must be well documented. We have a specific section for this purpose `here <prot_spec>`_.
 
 * **relaxation_type**. RelaxType, HERE NOT SURE WHAT WE WANT. At the moment we accept only attributes of RelaxType.
 
-* threshold_forces: target threshold for the forces in eV/Å. Optional. If not specified, the developers might think to add it to the protocol specifications, or at least write in the documentation what is the default.
+* **threshold_forces**. A python `float` indicating the target threshold for the forces in eV/Å. Optional. If not specified, the developers might think to add it to the protocol specifications, or at least write in the documentation what is the default of their code.
 
-* threshold_stress: target threshold for the stress in eV/Å^3. Optional. If not specified, the developers might think to add it to the protocol specifications, or at least write in the documentation what is the default.
+* **threshold_stress**. A python `float` indicating the target threshold for the stress in eV/Å^3. Optional. If not specified, the developers might think to add it to the protocol specifications, or at least write in the documentation what is the default of their code.
 
-The `get_builder` accepts also `**kwargs for plugin specific inputs. We allow plugin-specific inputs to get_builder(), BUT they must be “not-required” in an environment where all the necessary data are installed in the database with the correct recipe.
-This means that an aiida user running in his local environment can pass, for instance, its own custom name of pseudo_family, however, in a future platform where everything will be available, the get_builder should work perfectly without any pseudo_family passed to it.
-We also identified the QuantumMobile as the environment where we want to run, at least initially, the common workflows. Therefore each plugin developer should start to think about the steps its interface requires in order to set up in the QuantumMobile all the necessary data to run the relaxation workchain without the "not-required" inputs. This set of instructions will become an ansible set for QuantumMobile.
-With appropriate adjustments (attention to idempotency, check on the already present data, etc..) this set of instructions can become, in the future, the core of a setup_aiida_profile() function (eventually a verdi command) that a user can run in its environment to set all the necessary data with the correct recipe and forget about "not-required" inputs.
+The `get_builder` accepts also `**kwargs` for plugin specific inputs. We allow plugin-specific inputs to `get_builder`, BUT they must be “not-required” in an environment where all the necessary data are installed in the database with the correct recipe.
+This means that an AiiDA user running in his local environment can pass, for instance, its own custom name of pseudo_family, however, in a future platform where everything will be available, the get_builder should work perfectly without any pseudo_family passed to it.
+We also identified the QuantumMobile as the environment where we want to run, at least initially, the common workflows. Therefore each plugin developer should start to think about the steps its interface requires in order to set up in the QuantumMobile all the necessary data to run the relaxation workchain without the "not-required" inputs. This set of instructions will become an ansible set for QuantumMobile. They are collected `here <instructionsQM>`_.
+With appropriate adjustments (attention to idempotency, check on the already present data, etc..) this set of instructions can become, in the future, the core of a `setup_aiida_profile` function (eventually a verdi command) that a user can run in its environment to set all the necessary data with the correct recipe and forget about "not-required" inputs.
 
-To help developers, we provide a metaclass RelaxInputsGenerator that we expect to be parent of <Code>RelaxInputGenerator. It requires attributes ...
-It automatically generate the methods to explore these attributes, these is key for the GUI.
+To help developers, we provide a metaclass `RelaxInputsGenerator <https://github.com/aiidateam/aiida-common-workflows/blob/master/aiida_common_workflows/workflows/relax/generator.py>`_
+that we expect to be parent of <Code>RelaxInputGenerator. In addition to the implementation of `get_builder`, it requires the definition of the following attributes:
 
-Document here your protocols specifications
---------------------------------------------
-Collect the specifications.
+*  _calc_types, describing the schema of the `calc_engines` input. An example::
+        
+      _calc_types = {'scf': {'code_plugin': 'siesta.scf', 'description': 'The code to perform a scf test'},
+             'relax': {'code_plugin': 'siesta.relax', 'description': 'The code to perform the relaxation.'}}
+
+*  _relax_types, describing the supported relaxation_types the code can perform. An example::
+
+      _relax_types = {
+        RelaxType.ATOMS: 'Relax only the atomic positions while keeping the cell fixed.',
+        RelaxType.ATOMS_CELL: 'Relax both atomic positions and the cell.'
+       }
+
+*  _protocols, describing the available protocols. An example::
+
+      _protocols = {'fast': {'description': ''}, 'moderate': {'description': ''}, 'precise': 'description': ''}}
+
+*  _default_protocol, the name of the default protocol, must be one of the available protocols
+
+Once these attributes are specified, the metaclass will automatically take care of the methods to explore these attributes. This is key for the future creation of a GUI.
+
+.. _prot_spec:
+
+Protocols specifications for each code
+--------------------------------------
+Collect the specifications of the three protocols "fast", "moderate" and "precise" for each code.
 
 Siesta
 ......
@@ -69,6 +92,8 @@ Siesta
   Concerning the trashold for convergence, we implement 1.e-4 tolerance for the density matrix,
   0.03 ev/ang for forces and 0.005 ev/ang^3 for stress.
   This choice op parameters have been tested on crystal elements of the Delta test (link) and ...
+
+.. _instructionsQM:
 
 Set of instructions will become an ansible set for QuantumMobile.
 -----------------------------------------------------------------

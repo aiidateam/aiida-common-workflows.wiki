@@ -15,3 +15,43 @@ Siesta
 * verdi data psml uploadfamily nc-sr-04_pbe_stringent_psml nc-sr-04_pbe_stringent_psml.tgz "Description"
 
 * verdi data psml uploadfamily nc-sr-04_pbe_standard_psml nc-sr-04_pbe_standard_psml.tgz "Description"
+
+
+
+Fleur
+.....
+
+**draft**
+To run this you need the newest version of the FleurRelaxWorkChain which is not available in quantum mobile and at this time (07.2020) not released.
+
+* pip uninstall aiida-fleur
+* pip install git+https://github.com/JuDFTteam/aiida-fleur.get@develop
+* pip install git@github.com:aiidateam/aiida-common-workflows.git
+
+Now add the following lines to the eos_silicon.py script:
+First we import the relax generator for Fleur then we define the calc-engines
+```
+from aiida_common_workflows.workflows.relax.fleur.generator import FleurRelaxInputsGenerator as InpGenFleur
+InpGen = InpGenFleur()
+calc_engines = {
+    'relax': {
+        'code': 'fleur@localhost',
+        'inputgen' : 'inpgen@localhost',
+        'options': {
+            'resources': {
+                'num_machines': 1,
+                "num_mpiprocs_per_machine": 1
+            },
+            'max_walltime': 86400,
+        }
+    },
+}}
+```
+* verdi run eos_silicon.py 
+
+Notice that this runs on default FLAPW parameters by FLEUR which might change from scaling to scaling and might make total energies less comparable. In general, accurate results we advice to also provide FLAPW parameters, to the builder, these will then enforce the same FLAPW parameters for all scalings. Or simple use the `FleurEosWorkChain` which was written for this purpose.
+
+```
+flapw_si = {}
+builder.calc_parameters = flapw_si
+```

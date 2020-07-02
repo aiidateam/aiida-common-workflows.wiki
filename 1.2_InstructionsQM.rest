@@ -23,7 +23,7 @@ Fleur
 
 **draft**
 
-To run this you need the newest version of the `FleurRelaxWorkChain` which is not available in quantum mobile and at this time (07.2020) not released.
+To run this you need the newest version of the `FleurRelaxWorkChain` which is not available in quantum mobile and at this time (07.2020) not in the latest `AiiDA-FLEUR` released.
 
 * pip uninstall aiida-fleur
 * pip install git+https://github.com/JuDFTteam/aiida-fleur.get@develop

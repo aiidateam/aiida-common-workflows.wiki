@@ -36,8 +36,8 @@ from aiida_common_workflows.workflows.relax.fleur.generator import FleurRelaxInp
 InpGen = InpGenFleur()
 calc_engines = {
     'relax': {
-        'code': 'fleur@localhost',
-        'inputgen' : 'inpgen@localhost',
+        'code': 'fleur-0.30-fleur_MPI@localhost',
+        'inputgen' : 'fleur-0.30-inpgen@localhost',
         'options': {
             'resources': {
                 'num_machines': 1,

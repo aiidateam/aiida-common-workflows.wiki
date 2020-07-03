@@ -50,7 +50,7 @@ calc_engines = {
 ```
 * verdi run eos_silicon.py 
 
-Notice that this runs on default FLAPW parameters by FLEUR which might change from scaling to scaling and might make total energies less comparable. In general, accurate results we advice to also provide FLAPW parameters, to the builder, these will then enforce the same FLAPW parameters for all scalings. Or simple use the `FleurEosWorkChain` which was written for this purpose.
+Notice that this runs on default FLAPW parameters by FLEUR which might change from scaling to scaling and might make total energies less comparable. In general, for accurate results we advice to also provide FLAPW parameters, to the builder, these will then enforce the same FLAPW parameters for all scalings. Or simple use the `FleurEosWorkChain` which was written for this purpose.
 
 ```
 flapw_si = {}

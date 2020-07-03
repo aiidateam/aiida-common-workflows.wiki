@@ -26,8 +26,8 @@ Fleur
 To run this you need the newest version of the `FleurRelaxWorkChain` which is not available in quantum mobile and at this time (07.2020) not in the latest `AiiDA-FLEUR` released.
 
 * pip uninstall aiida-fleur
-* pip install git+https://github.com/JuDFTteam/aiida-fleur.get@develop
-* pip install https://github.com/aiidateam/aiida-common-workflows.git
+* pip install git+https://github.com/JuDFTteam/aiida-fleur.git@develop
+* pip install git+https://github.com/aiidateam/aiida-common-workflows.git
 
 Now add the following lines to the `eos_silicon.py` script:
 First we import and initialize the relax generator for Fleur then we define the calc-engines

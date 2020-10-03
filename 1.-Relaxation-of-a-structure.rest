@@ -38,7 +38,7 @@ In addition to the <Code>RelaxWorkChain, each plugin developer must implement a 
   * “fast” = return in a quick way a result that may not be reliable
   * “moderate” = reliable result (could be published), but no emphasis on convergence
   * “precise” = an high level of accuracy
-  Each plugin must implement these three protocols, but the specifications remain fully plugin-dependent. The specifications must be well documented. We have a specific section for this purpose `here <1.1-Protocols-specifications>`_.
+  Each plugin must implement these three protocols, but the specifications remain fully plugin-dependent. The specifications must be well documented. We have a specific section for this purpose `here <1.1-Protocol-specifications>`_.
 
 * **relaxation_type**. One of the relax types defined in `RelaxType <https://github.com/aiidateam/aiida-common-workflows/blob/81dba82aed92afbfebdc7d43dffd2d37731c0b42/aiida_common_workflows/workflows/relax/generator.py#L11>`_
 

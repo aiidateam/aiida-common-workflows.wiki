@@ -59,12 +59,10 @@ The eos results are (cell_volume[ang^3], total_energy[eV]):
 Fleur
 .....
 
-**draft**
-
-To run this you need the newest version of the `FleurRelaxWorkChain` which is not available in quantum mobile and at this time (07.2020) not in the latest `AiiDA-FLEUR` released.
+To run this you need the newest version of the `FleurRelaxWorkChain` which is not available in quantum mobile and at this time (10.2020) in the latest `AiiDA-FLEUR` released.
 
 * ``pip uninstall aiida-fleur``
-* ``pip install git+https://github.com/JuDFTteam/aiida-fleur.git@develop``
+* ``pip install git+https://github.com/JuDFTteam/aiida-fleur.git@master``
 * ``pip install git+https://github.com/aiidateam/aiida-common-workflows.git``
 
 Now add the following lines to the `eos_silicon.py` script:
@@ -73,9 +71,18 @@ First we import and initialize the relax generator for Fleur then we define the 
 from aiida_common_workflows.workflows.relax.fleur.generator import FleurRelaxInputsGenerator as InpGenFleur
 InpGen = InpGenFleur()
 calc_engines = {
+    'inputgen' : {
+         'code': 'fleur-0.30-inpgen@localhost',
+         'options': {
+             'resources': {
+                 'num_machines': 1,
+                 "num_mpiprocs_per_machine": 1
+             },
+             'max_walltime': 86400,
+         }
+    },
     'relax': {
         'code': 'fleur-0.30-fleur_MPI@localhost',
-        'inputgen' : 'fleur-0.30-inpgen@localhost',
         'options': {
             'resources': {
                 'num_machines': 1,

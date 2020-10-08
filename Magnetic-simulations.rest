@@ -1,0 +1,20 @@
+We collect here information on the support for magnetic simulations by the codes involved in the project.
+
+Siesta
+......
+
+collinear spin, ferromagnetic initialization
+--------------------------------------------
+Simply add the keyword ``spin polarized`` to the inputs file. This will activate a ferromagnetic initial configuration with the maximum possible spin polarization for each atom in its atomic configuration.
+
+collinear spin, anti-ferromagnetic initialization
+--------------------------------------------
+Add the keyword ``spin polarized`` to the inputs file and the keyword ``dm-init-spin-AF True``. This will activate an initial configuration with the maximum possible spin polarization for each atom in its atomic configuration, but all odd atoms are initialized to spin-up, all even atoms are initialized to spin-down.
+
+non-collinear spin
+------------------
+Add the keyword ``spin non-colinear`` to the inputs file.
+
+spin-orbit calculations
+-----------------------
+Add the keyword ``spin spin-orbit`` to the inputs file.

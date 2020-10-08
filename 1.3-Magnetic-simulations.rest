@@ -18,3 +18,22 @@ Add the keyword ``spin non-colinear`` to the inputs file.
 spin-orbit calculations
 -----------------------
 Add the keyword ``spin spin-orbit`` to the inputs file.
+
+Quantum ESPRESSO
+................
+
+collinear spin, ferromagnetic initialization
+--------------------------------------------
+Set `SYSTEM.nspin=2` in input parameters and define `SYSTEM.starting_magnetization` for all kinds. The creation of different sites is not automatic and needs to be done in the `StructureData` itself.
+
+collinear spin, anti-ferromagnetic initialization
+--------------------------------------------
+Set `SYSTEM.nspin=2` in input parameters and define `SYSTEM.starting_magnetization` for all kinds. The creation of different sites is not automatic and needs to be done in the `StructureData` itself.
+
+non-collinear spin
+------------------
+Set `SYSTEM.noncolin=True` in input parameters
+
+spin-orbit calculations
+-----------------------
+Set `SYSTEM.lspinorb=True` and `SYSTEM.noncolin=True` in input parameters

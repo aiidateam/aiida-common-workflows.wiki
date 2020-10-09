@@ -24,11 +24,11 @@ Quantum ESPRESSO
 
 collinear spin, ferromagnetic initialization
 --------------------------------------------
-Set ``SYSTEM.nspin=2`` in input parameters and define `SYSTEM.starting_magnetization` for all kinds. The creation of different sites is not automatic and needs to be done in the ``StructureData`` itself.
+Set ``SYSTEM.nspin=2`` in input parameters and define `SYSTEM.starting_magnetization` for each kind (note: one per kind, not per site). The creation of multiple kinds for the same chemical element (if needed) is not automatic and needs to be done by the user in the ``StructureData`` itself.
 
 collinear spin, anti-ferromagnetic initialization
 --------------------------------------------
-Set ``SYSTEM.nspin=2`` in input parameters and define `SYSTEM.starting_magnetization` for all kinds. The creation of different sites is not automatic and needs to be done in the ``StructureData`` itself.
+Set ``SYSTEM.nspin=2`` in input parameters and define `SYSTEM.starting_magnetization` for each kind (note: one per kind, not per site - you need to define one kind for "up" atoms and one for "down" atoms of the same element). The creation of multiple kinds for the same chemical element (if needed) is not automatic and needs to be done by the user in the ``StructureData`` itself.
 
 non-collinear spin
 ------------------

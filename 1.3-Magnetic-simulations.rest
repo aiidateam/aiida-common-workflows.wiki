@@ -74,12 +74,12 @@ Currently, none of these workchain takes a 'magnetic' structure as an input.
 collinear spin, ferromagnetic initialization
 --------------------------------------------
 Set ``jspins`` in the input to ``2`` with nothing else. This will perform a simple collinear magnetic calculation.
-For a ferromagnetic calculation all occupations or initial magnetic moments `magMom` have to be initialized to a ferromagnetic starting point.
+For a ferromagnetic calculation all occupations or initial magnetic moments ``magMom`` have to be initialized to a ferromagnetic starting point.
 
 collinear spin, anti-ferromagnetic initialization
 --------------------------------------------
 Set ``jspins`` in the input to ``2`` with nothing else. This will perform a simple collinear magnetic calculation.
-For a anti-ferromagnetic calculation all occupations or initial magnetic moments `magMom` have to be initialized to a anti-ferromagnetic starting point.
+For a anti-ferromagnetic calculation all occupations or initial magnetic moments ``magMom`` have to be initialized to a anti-ferromagnetic starting point.
 The input generator helps with this. One might has to restrain the magnetic moments to stay in the anti-ferromagnetic if it is not the ground state.
 
 non-collinear spin

@@ -119,3 +119,7 @@ aiida-sssp install -p precision
 ```
 
 That is all that is necessary to run the `QuantumEspressoRelaxWorkChain`.
+
+
+CP2K
+....

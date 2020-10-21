@@ -1,4 +1,5 @@
 Developers are invited to report here the set of instructions their implementation needs in order to set up all the necessary data (for instance pseudo potential), with the correct recipe (for instance name of the pseudo family to upload in the database) in order to have a working environment for their implementation. This set of instructions will become an ansible set for QuantumMobile.
+We refer to **Quantum Mobile version 20.06.1**.
 
 Siesta
 ......
@@ -18,6 +19,10 @@ Remote absolute path  /usr/local/bin/siesta
 Prepend text          ulimit -s unlimited
 Append text           No append text
 
+```
+Because the CLI looks automatically for the code to use. It is also important to delete the faulty code:
+```
+verdi code delete siesta-v4.1-rc1-siesta
 ```
 
 Next step is to set up the pseudo families with these instructions:

@@ -91,6 +91,6 @@ One can setup q vectors for spin spirals and constrain any magnetic moment in an
 
 spin-orbit calculations
 -----------------------
-Set the ``l_soc`` in the soc tag to ``T``. The spin quantization axis is given by two angles ``theta`` and ``phi`` which can be set. 
+Set the ``l_soc`` in the ``soc`` tag to ``T``. The spin quantization axis is given by two angles ``theta`` and ``phi`` which can be set. 
 Further can construct the soc operator from a spin-averaged potential.
 Further, Fleur comes with two core solvers for the muffin-tin sphere region, a relativistic solver and a fully relativistic solver which will also account for further fine splitting of core-levels (for example of the s states or f states).

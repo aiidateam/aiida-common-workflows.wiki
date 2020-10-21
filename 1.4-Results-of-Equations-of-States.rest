@@ -1,0 +1,33 @@
+We collect here the equation of state (Energy VS Volume) data on the test materials Si, Al, Fe and GeTe. Cif files for the structure can be found in ``common/data``.
+The equation of state must be obtained from 7 equidistant volumes with scaling factors [0.94,0.96,0.98,1.00,1.02,1.04,1.06]. The central volume is the one of the cif file.
+It is not necessary to obtain these data through the common interface, they are important to understand how good are the selected structures as test cases. Therefore report problems as well if you encounter some.
+
+Siesta
+------
+Results obtained with "moderate" protocol. Still a draft.
+
+Silicon
+.......
+
+```
+37.624206646580916 -228.973824
+38.4247216790148 -229.03555
+39.225236712830686 -229.083792
+40.02575174999999 -229.119616
+40.826266786985016 -229.14338
+41.626781821281114 -229.157601
+42.42729685608891 -229.165482
+```
+
+Aluminum
+........
+
+```
+61.99248224959312 -249.819375
+63.31147123643910 -249.919114
+64.63046021692429 -249.999734
+65.94944920276868 -250.069256
+67.26843818451944 -250.13202
+68.58742717140669 -250.18232
+69.90641615733684 -250.219712
+```

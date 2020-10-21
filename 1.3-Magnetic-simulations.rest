@@ -37,3 +37,15 @@ Set ``SYSTEM.noncolin=True`` in input parameters
 spin-orbit calculations
 -----------------------
 Set ``SYSTEM.lspinorb=True`` and ``SYSTEM.noncolin=True`` in input parameters
+
+
+Abinit
+................
+
+collinear spin, ferromagnetic initialization
+--------------------------------------------
+Set ``nsppol==2``. Compatible only with ``nspinor == 1, nspden == 2``. 
+
+
+spin-orbit calculations
+-----------------------

@@ -55,7 +55,7 @@ Set ``spinat 0.0 0.0   X`` and ``0.0 0.0  -X`` as well as ``nsppol==1`` and ``ns
 non-collinear spin
 ------------------
 To have spinor wavefunction you need to put ``nspinor = 2``, (compatible with ``nsppol = 1``, with ``nspden = 1 or 4``, but not with ``nsppol = 2``)
-See [this link](https://docs.abinit.org/theory/noncollinear/) for more information. 
+See (https://docs.abinit.org/theory/noncollinear/) for more information. 
 
 spin-orbit calculations
 -----------------------

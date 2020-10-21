@@ -45,7 +45,21 @@ Abinit
 collinear spin, ferromagnetic initialization
 --------------------------------------------
 Set ``nsppol==2``. Compatible only with ``nspinor == 1, nspden == 2``. 
+Set ``spinat== 0.0 0.0 X`` to gives the initial electronic spin-magnetization for each atom, in unit of hbar/2. 
 
+collinear spin, anti-ferromagnetic initialization
+--------------------------------------------
+Set ``spinat 0.0 0.0   X`` and ``0.0 0.0  -X`` as well as ``nsppol==1`` and ``nspden==2``.
+``nspden = 2`` means 2 independent components for the charge density while ``nsppol = 1`` means 1 independent component for the wave-functions. 
+
+non-collinear spin
+------------------
+To have spinor wavefunction you need to put ``nspinor = 2``, (compatible with ``nsppol = 1``, with ``nspden = 1 or 4``, but not with ``nsppol = 2``)
+See [this link](https://docs.abinit.org/theory/noncollinear/) for more information. 
 
 spin-orbit calculations
 -----------------------
+First you need a pseudopotential that supports SOC (the Dirac equation needs to have been solved). 
+You need to set ``nspinor 2``.
+
+

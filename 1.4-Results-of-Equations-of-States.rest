@@ -35,7 +35,7 @@ Aluminum
 Fleur
 -----
 Results obtained with "moderate" protocol. Still a draft,
-First shot, Atom relaxation only, kpoints and many other parameters regenerated
+First shot, Atom relaxation only, kpoints and many other parameters regenerated. PBE functional
 
 Silicon
 .......

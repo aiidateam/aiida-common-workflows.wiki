@@ -145,7 +145,7 @@ Use the following command to install the compiled binary:
 make FFT=fftw3 COMMS_ARCH=mpi SUBARCH=mpi TARGETCPU=portable install-castep 
 ```
 
-The resulting binary will be placed inside the directory `bin/linux_x86_64_gfortran7.0--mpi`.
+The resulting binary will be placed inside the directory ``bin/linux_x86_64_gfortran7.0--mpi`` relative to the root folder.
 
 Once done, set up the `Code` with AiiDA using the `verdi code setup` command with the following options:
 

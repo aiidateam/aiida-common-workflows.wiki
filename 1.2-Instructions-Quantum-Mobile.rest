@@ -1,6 +1,9 @@
 Developers are invited to report here the set of instructions their implementation needs in order to set up all the necessary data (for instance pseudo potential), with the correct recipe (for instance name of the pseudo family to upload in the database) in order to have a working environment for their implementation. This set of instructions will become an ansible set for QuantumMobile.
 We refer to **Quantum Mobile version 20.06.1**.
 
+
+
+
 Siesta
 ......
 
@@ -120,6 +123,44 @@ aiida-sssp install -p precision
 
 That is all that is necessary to run the `QuantumEspressoRelaxWorkChain`.
 
+CASTEP
+......
+
+CASTEP and NMR CASTEP can be obtained under a cost-free worldwide source code license for academic use ( http://www.castep.org/CASTEP/GettingCASTEP). Below are instruction for compiling CASTEP on Quantum Mobile.
+
+First, untar the source distribution (example here for the 19.1.1 version):
+
+```
+tar zxvf CASTEP-19.11.tar.gz
+cd CASTEP-19.11
+```
+
+then use the following command to compile the parallel version:
+```
+make FFT=fftw3 COMMS_ARCH=mpi SUBARCH=mpi TARGETCPU=portable castep 
+```
+
+Use the following command to install the compiled binary:
+```
+make FFT=fftw3 COMMS_ARCH=mpi SUBARCH=mpi TARGETCPU=portable install-castep 
+```
+
+The resulting binary will be placed inside the directory `bin/linux_x86_64_gfortran7.0--mpi`.
+
+Once done, set up the `Code` with AiiDA using the `verdi code setup` command with the following options:
+
+```
+Label                 castep-19.1.1
+Description           CASTEP 19.1.1 Compiled on Quantum Mobile
+Default plugin        castep.castep
+Type                  remote
+Remote machine        localhost
+Remote absolute       /home/max/CASTEP-19.11/bin/bin/linux_x86_64_gfortran7.0--mpi/castep.mpi
+Prepend text          No prepend text
+Append text           No append text
+```
+
+Note for pseudopotentials: CASTEP uses on-the-fly generated pseudopotentials and ship with a built-in library of generation settings. The `CastepRelaxInputGenerator` will insert the necessary pseudopotential families on-demand.
 
 CP2K
 ....

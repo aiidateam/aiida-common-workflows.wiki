@@ -160,7 +160,7 @@ Prepend text          No prepend text
 Append text           No append text
 ```
 
-Note for pseudopotentials: CASTEP uses on-the-fly generated pseudopotentials and ship with a built-in library of generation settings. The ``CastepRelaxInputGenerator`` will insert the necessary pseudopotential families on-demand.
+Note for pseudopotentials: CASTEP uses on-the-fly generated pseudopotentials and ship with a built-in library of generation settings. The ``CastepRelaxInputGenerator`` will insert the necessary pseudopotential families into AiiDA database on-demand.
 
 CP2K
 ....

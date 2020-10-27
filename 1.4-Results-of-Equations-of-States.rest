@@ -141,6 +141,10 @@ Ferromagnetism with 4.0 muB initial magnetisation and no SOC.
 23.659585322392083  -6817.1915668108
 24.114577348117276  -6817.1643831378
 ```
+```
+Magnetization (Bohr magneton)=  4.13121748E+00
+ Total spin up =  1.80656087E+01   Total spin down =  1.39343913E+01
+```
 
 Fe antiferromagnetic
 ........

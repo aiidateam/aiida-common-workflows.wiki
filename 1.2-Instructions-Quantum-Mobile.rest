@@ -162,5 +162,15 @@ Append text           No append text
 
 Note for pseudopotentials: CASTEP uses on-the-fly generated pseudopotentials and ship with a built-in library of generation settings. The ``CastepRelaxInputGenerator`` will insert the necessary pseudopotential families into AiiDA database on-demand.
 
+The plugin can be installed using:
+```
+pip install git+https://github.com/zhubonan/aiida-castep.git
+```
+
+The latest development version should work.
+
+Note that the repository has been migrated from GitLab to GitHub, however, a new release has not been made with the new project home and the plugin-registry still points to the old GitLab link.
+
+
 CP2K
 ....

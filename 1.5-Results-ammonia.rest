@@ -9,7 +9,7 @@ Results obtained with a set of inputs that will become in the future the "modera
 Pyramidal
 .........
 
-All distances matrix:
+All distances matrix (first entry is the N atom):
 ```
 [0.        , 1.03381089, 1.03367252, 1.03423743]
 [1.03381089, 0.        , 1.64584552, 1.64624484]
@@ -19,16 +19,16 @@ All distances matrix:
 
 Angles (degree):
 
-* Base of pyramid (only N atoms):  60.0300199,  59.96405225, 60.00592785
+* Base of pyramid (only H atoms):  60.0300199,  59.96405225, 60.00592785
 
-* Between H and N: 37.24138032, 37.30354316, 37.25558806
+* Between H atoms and N: 37.24138032, 37.30354316, 37.25558806
 
 Total energy: -330.2755
 
 Planar
 .........
 
-All distances matrix:
+All distances matrix (first entry is the N atom):
 ```
 [0.        , 1.01511404, 1.01504445, 1.01519893]
 [1.01511404, 0.        , 1.75817953, 1.75825858]
@@ -37,9 +37,9 @@ All distances matrix:
 ```
 Angles (degree): 
 
-* Between N atoms:  60.00212996,  59.99670417, 60.00116587
+* Between H atoms:  60.00212996,  59.99670417, 60.00116587
 
-* Between H and N: 29.99826189, 30.00386807, 30.00063617
+* Between H atoms and N: 29.99826189, 30.00386807, 30.00063617
 
 Total energy: -330.045302
 

@@ -4,7 +4,7 @@ It is not necessary to obtain these data through the common interface, the exerc
 Siesta
 ------
 
-Results obtained with a set of inputs that will become in the future the "moderate" protocol (only with a new release of the Quantum Mobile we will be able to use this new set). PBE, no spin.
+Results obtained with a set of inputs that will become in the future the "moderate" protocol (only with a new release of the Quantum Mobile we will be able to use this new set). PBE, scalar relativistic, no spin.
 
 Pyramidal
 .........
@@ -19,9 +19,9 @@ All distances matrix:
 
 Angles (degree):
 
-Base of N:  60.0300199,  59.96405225, 60.00592785
+* Base of pyramid (only N atoms):  60.0300199,  59.96405225, 60.00592785
 
-Between H and N: 37.24138032, 37.30354316, 37.25558806
+* Between H and N: 37.24138032, 37.30354316, 37.25558806
 
 Total energy: -330.2755
 
@@ -37,9 +37,9 @@ All distances matrix:
 ```
 Angles (degree): 
 
-Between Ns:  60.00212996,  59.99670417, 60.00116587
+* Between N atoms:  60.00212996,  59.99670417, 60.00116587
 
-Between H and N: 29.99826189, 30.00386807, 30.00063617
+* Between H and N: 29.99826189, 30.00386807, 30.00063617
 
 Total energy: -330.045302
 

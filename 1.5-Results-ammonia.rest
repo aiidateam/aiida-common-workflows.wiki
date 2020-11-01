@@ -1,0 +1,48 @@
+We collect here the results on the relaxation of ammonia (NH3) in the two forms: pyramidal (absolute minima) and planar. The quantity of interest is the difference in energy between the two configurations.
+It is not necessary to obtain these data through the common interface, the exercise is important to understand if we encounter some difficulties. Therefore report problems as well if you encounter some.
+
+Siesta
+------
+
+Results obtained with a set of inputs that will become in the future the "moderate" protocol (only with a new release of the Quantum Mobile we will be able to use this new set). PBE, no spin.
+
+Pyramidal
+.........
+
+All distances matrix:
+```
+[0.        , 1.03381089, 1.03367252, 1.03423743]
+[1.03381089, 0.        , 1.64584552, 1.64624484]
+[1.03367252, 1.64584552, 0.        , 1.64515075]
+[1.03423743, 1.64624484, 1.64515075, 0.        ]
+```
+
+Angles (degree):
+
+Base of N:  60.0300199,  59.96405225, 60.00592785
+
+Between H and N: 37.24138032, 37.30354316, 37.25558806
+
+Total energy: -330.2755
+
+Planar
+.........
+
+All distances matrix:
+```
+[0.        , 1.01511404, 1.01504445, 1.01519893]
+[1.01511404, 0.        , 1.75817953, 1.75825858]
+[1.01504445, 1.75817953, 0.        , 1.75827566]
+[1.01519893, 1.75825858, 1.75827566, 0.        ]
+```
+Angles (degree): 
+
+Between Ns:  60.00212996,  59.99670417, 60.00116587
+
+Between H and N: 29.99826189, 30.00386807, 30.00063617
+
+Total energy: -330.045302
+
+Energy difference
+.................
+**0.230 eV**

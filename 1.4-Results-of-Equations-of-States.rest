@@ -75,7 +75,7 @@ Germanium Telluride
 58.584905251944 -5283.389469
 ```
 Clearly wrong. The "constant_volume" option of Siesta has been used, but not sure on its reliability. Performed a calculation also with relaxation `RelaxType.Atoms`, results are all over the place as well.
-The correct way is to run only single point calculations, probing different angles for each volume and see what angle minimizes the stress. 
+The correct way is to run only single point calculations, probing different angles for each volume and see which angle minimizes the stress. 
 
 Fleur
 -----

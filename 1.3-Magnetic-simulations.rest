@@ -19,6 +19,19 @@ spin-orbit calculations
 -----------------------
 Add the keyword ``spin spin-orbit`` to the inputs file.
 
+NOTE: more control on spin initialization
+-----------------------------------------
+More control on the spin initialization can be achieved using the ``dm-init-spin`` block in the input file. An example::
+```
+%block DM-InitSpin
+5  -1.   90.   0.   # Atom index, spin, theta, phi (deg)
+3   +    45. -90.
+7   -
+%endblock DM-InitSpin
+```
+where the number labeling the atom must be reported as first entry of each line. The angles ``theta, phi`` are the polar and azimuthal angle respectively (using the physics ISO convention).
+
+
 Quantum ESPRESSO
 ................
 

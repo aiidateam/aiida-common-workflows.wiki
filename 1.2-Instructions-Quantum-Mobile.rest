@@ -23,6 +23,7 @@ Prepend text          ulimit -s unlimited
 Append text           No append text
 
 ```
+
 Because the CLI looks automatically for the code to use. It is also important to delete the faulty code:
 ```
 verdi code delete siesta-v4.1-rc1-siesta
@@ -37,10 +38,9 @@ tar -xf nc-sr-04_pbe_standard-psf.tgz
 verdi data psf uploadfamily nc-fr-04_pbe_standard-psf nc-fr-04_pbe_standard-psf "Fully Relativistic psf"
 verdi data psf uploadfamily nc-sr-04_pbe_standard-psf nc-sr-04_pbe_standard-psf "Scalar Relativistic psf"
 ```
-Finally, in the `eos_silicon.py`, these are the required lines:
+
+A typical ``calc_engines`` to pass to the ``get_builder`` is:
 ```
-from aiida_common_workflows.workflows.relax.siesta.generator import SiestaRelaxInputsGenerator
-InpGen = SiestaRelaxInputsGenerator()
 calc_engines = {
     'relaxation': {
         'code': 'siesta-v4.1-rc1-siesta-bis@localhost',
@@ -52,16 +52,6 @@ calc_engines = {
         }
     },
 }
-```
-The eos results are (cell_volume[ang^3], total_energy[eV]):
-```
-33.964200968160334 -228.47801
-36.178581946404165 -228.825068
-38.48717798183252 -229.039793
-40.89195188799549 -229.144882
-43.39486647999823 -229.165138
-45.997884570289486 -229.120156
-48.70296896973473 -229.018496
 ```
 
 Fleur

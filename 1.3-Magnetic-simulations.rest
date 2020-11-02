@@ -17,7 +17,7 @@ Add the keyword ``spin non-colinear`` to the inputs file.
 
 spin-orbit calculations
 -----------------------
-Add the keyword ``spin spin-orbit`` to the inputs file.
+Add the keyword ``spin spin-orbit`` to the inputs file. A pseudopotential that supports SOC (full relativistic - the Dirac equation have been solved).
 
 NOTE: more control on spin initialization
 -----------------------------------------

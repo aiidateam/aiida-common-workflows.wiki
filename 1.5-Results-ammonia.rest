@@ -17,10 +17,15 @@ All distances matrix (first entry is the N atom):
 [1.03423743, 1.64624484, 1.64515075, 0.        ]
 ```
 
-Angles (degree):
+H-N-H Angles (degree):
+```
+105.51140865, 105.41675375, 105.50679391
+```
 
-* Base of pyramid (only H atoms):  60.0300199,  59.96405225, 60.00592785
-* Between H atoms and N: 37.24138032, 37.30354316, 37.25558806
+H-H-H Angles (degree):
+```
+60.0300199,  59.96405225, 60.00592785
+```
 
 Total energy: ``-330.2755``
 
@@ -35,10 +40,15 @@ All distances matrix (first entry is the N atom):
 [1.01519893, 1.75825858, 1.75827566, 0.        ]
 ```
 
-Angles (degree):
+H-N-H Angles (degree):
+```
+120.00120841, 120.0037613 , 119.9950303
+```
 
-* Between H atoms:  60.00212996,  59.99670417, 60.00116587
-* Between H atoms and N: 29.99826189, 30.00386807, 30.00063617
+H-H-H Angles (degree):
+```
+60.00212996,  59.99670417, 60.00116587
+```
 
 Total energy: ``-330.045302``
 

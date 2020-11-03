@@ -22,7 +22,7 @@ Angles (degree):
 * Base of pyramid (only H atoms):  60.0300199,  59.96405225, 60.00592785
 * Between H atoms and N: 37.24138032, 37.30354316, 37.25558806
 
-Total energy: -330.2755
+Total energy: ``-330.2755``
 
 Planar
 .........
@@ -40,8 +40,111 @@ Angles (degree):
 * Between H atoms:  60.00212996,  59.99670417, 60.00116587
 * Between H atoms and N: 29.99826189, 30.00386807, 30.00063617
 
-Total energy: -330.045302
+Total energy: ``-330.045302``
 
 Energy difference
 .................
 **0.230 eV**
+
+
+Gaussian
+------
+
+Results obtained at PBE/def2-TZVP level of theory. (This will most likely be the "moderate" protocol.)
+
+Pyramidal
+.........
+
+All distances matrix (first entry is the N atom):
+```
+[0.         1.02240884 1.02240765 1.02240622]
+[1.02240884 0.         1.63652629 1.63652865]
+[1.02240765 1.63652629 0.         1.636527  ]
+[1.02240622 1.63652865 1.636527   0.        ]
+```
+
+H-N-H Angles (degrees):
+```
+[106.32309462220555, 106.32342288304825, 106.32335711528013]
+```
+
+Total energy: ``-1537.6620525264``
+
+Planar
+.........
+
+All distances matrix (first entry is the N atom):
+```
+[0.         1.004023   1.00402238 1.00402238]
+[1.004023   0.         1.7390182  1.7390182 ]
+[1.00402238 1.7390182  0.         1.739018  ]
+[1.00402238 1.7390182  1.739018   0.        ]
+```
+
+H-N-H Angles (degrees):
+```
+[119.99998738717629, 119.99998738717629, 120.00002522564742]
+```
+
+Total energy: ``-1537.4466700409``
+
+Energy difference
+.................
+**0.215 eV**
+
+
+CP2K
+------
+
+Results obtained with the current 'moderate' protocol (PBE+D3(BJ), BASIS_MOLOPT). Note: currently there is still K-point sampling that just increases computational time for a calculation of an isolated molecule. Also, there is some dependence on the size of the cell:
+
+=========   =========
+cell[ang]   Delta E[eV]
+=========   =========
+6x6x6       0.241
+8x8x8       0.230
+10x10x10    0.226
+12x12x12    0.224
+=========   =========
+
+The following is with cell 10x10x10.
+
+Pyramidal
+.........
+
+All distances matrix (first entry is the N atom):
+```
+[0.         1.02118921 1.02118401 1.02118401]
+[1.02118921 0.         1.6323266  1.6323266 ]
+[1.02118401 1.6323266  0.         1.63234144]
+[1.02118401 1.6323266  1.63234144 0.        ]
+```
+
+H-N-H Angles (degrees):
+```
+[106.11333190129528, 106.11333188271621, 106.11510541615598]
+```
+
+Total energy: ``-319.42023319219``
+
+Planar
+.........
+
+All distances matrix (first entry is the N atom):
+```
+[0.         1.00484168 1.00482877 1.00482877]
+[1.00484168 0.         1.7404085  1.7404085 ]
+[1.00482877 1.7404085  0.         1.7404488 ]
+[1.00482877 1.7404085  1.7404488  0.        ]
+```
+
+H-N-H Angles (degrees):
+```
+[119.99804281769487, 119.9980427049366, 120.00391447736854]
+```
+
+Total energy: ``-319.19455145204``
+
+Energy difference
+.................
+**0.226 eV**

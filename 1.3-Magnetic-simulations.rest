@@ -132,8 +132,8 @@ Set ``spin_orbit_coupling : true`` in the `param` file.
 CP2K
 ....
 
-collinear spin, ferromagnetic initialization
---------------------------------------------
+collinear spin, ferromagnetic and anti-ferromagnetic initialization
+-------------------------------------------------------------------
 This is possible. One needs to set the number of atoms with spin up and down per atom kind in the following way:
 ```
 &BS

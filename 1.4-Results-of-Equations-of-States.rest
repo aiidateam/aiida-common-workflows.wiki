@@ -363,3 +363,9 @@ Smooth curve.
 BigDFT
 ------
 still running/fixing issues. As BigDFT nos not handle non orthorhombic cells yet, Si for example has to be transformed in a 8 atoms cell, and volume will be obviously different. Transformation has been implemented using PyBigDFT and the generator (push soon, when results are good), but only works for hexagonal and rhombohedral cells with 60° angles (GeTe will have to wait Sirius integration). Al is currently running as well.
+
+CP2K
+----
+
+Silicon
+.......

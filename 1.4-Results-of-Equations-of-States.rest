@@ -250,12 +250,19 @@ Fe(ferro)
 
 ```
 21.384625195561153 Total spin up =  1.80763883E+01   Total spin down =  1.39236117E+01
+Magnetization (Bohr magneton)=  4.15277657E+00
 21.839617221179363 Total spin up =  1.81244900E+01   Total spin down =  1.38755100E+01
+Magnetization (Bohr magneton)=  4.24897991E+00
 22.294609245984404 Total spin up =  1.81737252E+01   Total spin down =  1.38262748E+01
+Magnetization (Bohr magneton)=  4.34745047E+00
 22.749601272046014 Total spin up =  1.82244432E+01   Total spin down =  1.37755568E+01
+Magnetization (Bohr magneton)=  4.44888649E+00
 23.204593297613894 Total spin up =  1.82764843E+01   Total spin down =  1.37235157E+01
+Magnetization (Bohr magneton)=  4.55296851E+00
 23.659585322392083 Total spin up =  1.83291797E+01   Total spin down =  1.36708203E+01
+Magnetization (Bohr magneton)=  4.65835945E+00
 24.114577348117276 Total spin up =  1.83814119E+01   Total spin down =  1.36185881E+01
+Magnetization (Bohr magneton)=  4.76282379E+00
 ```
 
 Fe (antiferro)

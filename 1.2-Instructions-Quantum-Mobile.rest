@@ -164,3 +164,5 @@ Note that the repository has been migrated from GitLab to GitHub, however, a new
 
 CP2K
 ....
+No additional steps are required to run the `Cp2kRelaxWorkChain`.
+

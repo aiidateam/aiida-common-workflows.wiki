@@ -288,3 +288,73 @@ GeTe with SOC
 57.479529680269955    -5282.3632296114
 58.58490525124801    -5282.3510185151
 ```
+
+CASTEP 
+------
+
+Performed using the EOS workchain interface on Quantum Mobile. The default plugin
+settings (moderate) is to use PBE functional and without spin polarisation or SOC.
+
+
+Silicon
+.......
+
+There are some jiggling - possibly due to finite basis errors as a result of the relatively small cell size.
+
+```
+  38.43843 -340.89918
+  39.25627 -340.91749
+  40.07411 -340.94157
+  40.89195 -340.95589
+  41.70979 -340.95939
+  42.52763 -340.96598
+  43.34547 -340.96004
+```
+
+Fe (non-magnetic)
+.................
+
+The range seems to cover the higher end - DFT predicts smaller lattice constants.
+Because there is no spin-polarisation the results here are mostly wrong.
+What interface should we use to turn spin-polarisation on/off? And should we do it
+automatically?
+Another options is to leave it on by default and by default bias it to the FM arrangment.
+
+```
+  21.38463 -1723.72659
+  21.83962 -1723.71824
+  22.29461 -1723.70039
+  22.74960 -1723.66107
+  23.20459 -1723.61574
+  23.65959 -1723.57874
+  24.11458 -1723.51139
+```
+
+GeTe
+....
+
+The curve Looks quite good for this one.
+
+```
+  51.95265 -3110.41140
+  53.05803 -3110.43248
+  54.16340 -3110.44650
+  55.26878 -3110.45409
+  56.37415 -3110.45749
+  57.47953 -3110.45707
+  58.58491 -3110.45250
+```
+
+Al
+..
+
+Smooth curve.
+```
+  61.99248 -443.29098
+  63.31147 -443.32718
+  64.63046 -443.35266
+  65.94945 -443.36031
+  67.26844 -443.35879
+  68.58743 -443.34210
+  69.90642 -443.31475
+```

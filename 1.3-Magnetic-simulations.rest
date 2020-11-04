@@ -1,3 +1,16 @@
+Proposed input format
+---------------------
+
+Bonan:
+
+Pass spin polarisation for each ``Site``. The value standards for the number difference between the up-spin electrons and down-spin electrons. 
+For example, if a ``Site`` has 5 eletrons, and one wants inititialise it with 3 eletrons up and 2 down, then the value for this site should be 1. If one wants to initialise it with 5 eletrons up and zero down, then put 5. NOTE: The ``kind`` of the site is not taken into account.
+
+
+
+Code specific settings
+----------------------
+
 We collect here information on the support for magnetic simulations by the codes involved in the project.
 
 Siesta

@@ -134,7 +134,7 @@ CP2K
 
 collinear spin, ferromagnetic and anti-ferromagnetic initialization
 -------------------------------------------------------------------
-This is possible. One needs to set the number of atoms with spin up and down per atom kind in the following way:
+This is possible. One needs to set the number of atoms with spin up and down per atom kind in the BS section (see https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/SUBSYS/KIND/BS.html):
 ```
 &BS
   &ALPHA
@@ -149,7 +149,7 @@ This is possible. One needs to set the number of atoms with spin up and down per
   &END BETA
 &END BS
 ```
-Otherwise one can set the `MAGNETIZATION` parameter per atomic kind that is used in the atomic initial guess.
+Otherwise one can set the `MAGNETIZATION`(see https://manual.cp2k.org/trunk/CP2K_INPUT/FORCE_EVAL/SUBSYS/KIND.html#list_MAGNETIZATION) parameter per atomic kind that is used in the atomic initial guess.
 
 spin-orbit calculations
 -----------------------

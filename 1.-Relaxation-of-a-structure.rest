@@ -86,4 +86,8 @@ that we expect to be parent of <Code>RelaxInputGenerator. In addition to the imp
 
 *  _default_protocol, the name of the default protocol, must be one of the available protocols
 
+*  _electronic_types, describing the supported electronic_types the code can perform.
+
+*  _spin_types, describing the supported spin_types the code can perform.
+
 Once these attributes are specified, the metaclass will automatically take care of the methods to explore these attributes. This is key for the future creation of a GUI.

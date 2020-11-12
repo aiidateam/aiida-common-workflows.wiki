@@ -40,13 +40,19 @@ In addition to the <Code>RelaxWorkChain, each plugin developer must implement a 
   * “precise” = an high level of accuracy
   Each plugin must implement these three protocols, but the specifications remain fully plugin-dependent. The specifications must be well documented. We have a specific section for this purpose `here <1.1-Protocol-specifications>`_.
 
-* **relaxation_type**. One of the relax types defined in `RelaxType <https://github.com/aiidateam/aiida-common-workflows/blob/81dba82aed92afbfebdc7d43dffd2d37731c0b42/aiida_common_workflows/workflows/relax/generator.py#L11>`_
+* **relaxation_type**. One of the relax types defined in `RelaxType <https://github.com/aiidateam/aiida-common-workflows/blob/99bf9efd7b90692fa3c1209207ca261c17902f14/aiida_common_workflows/workflows/relax/generator.py#L11>`_
 
 * **threshold_forces**. A python `float` indicating the target threshold for the forces in eV/Å. Optional. If not specified, the developers might think to add it to the protocol specifications, or at least write in the documentation what is the default of their code.
 
 * **threshold_stress**. A python `float` indicating the target threshold for the stress in eV/Å^3. Optional. If not specified, the developers might think to add it to the protocol specifications, or at least write in the documentation what is the default of their code.
 
 * **previous_workchain**. A <Code>RelaxWorkChain node. Optional. It is expected that each developer implements the logic in `get_builder` to return inputs that ensure to run a <Code>RelaxWorkChain that will results in energies comparable to “previous_workchain”. This is necessary to create, for instance, meaningful equations of state. The presence of this optional input, alone, trigger the process.
+
+* **electronic_type**. An optional input to signal whether to perform the simulation for a metallic or an insulating system. It accepts only instances of `ElectronicType <https://github.com/aiidateam/aiida-common-workflows/blob/99bf9efd7b90692fa3c1209207ca261c17902f14/aiida_common_workflows/workflows/relax/generator.py#L33>`_. On top of insulator/metallic option we support `AUTOMATIC` which mean that the code itself is able to automatically chose the right option. Since these last feature is not easy to implement and it is not supported by many plugins, the default is `METAL`, meaning the material to simulate is assumed to be metallic.
+
+* **spin_type**. An optional input to specify the spin degree of freedom for the calculation. It accepts only instances of `SpinType <https://github.com/aiidateam/aiida-common-workflows/blob/99bf9efd7b90692fa3c1209207ca261c17902f14/aiida_common_workflows/workflows/relax/generator.py#L24>`_. The default is to run calculation with no spin.
+
+* **magnetization_per_site**. An input devoted to the initial magnetization specifications. It accepts a list where each element refers to a site in the structure. We agreed, for the moment, that the quantity must be passed as spin polarization in units of electrons, meaning the difference between spin up and spin down electrons in the site. This choice is suitable to support only collinear spin. Support for non-collinear situations will be added in the future. The default for this input is `None`. In case of calculations with spin, the `None` option signals the situation where the implementation automatically decides a default initial magnetization. This automatic choice is code specific!
 
 The `get_builder` accepts also `**kwargs` for plugin specific inputs. We allow plugin-specific inputs to `get_builder`, BUT they must be “not-required” in an environment where all the necessary data are installed in the database with the correct recipe.
 This means that an AiiDA user running in his local environment can pass, for instance, its own custom name of pseudo_family, however, in a future platform where everything will be available, the get_builder should work perfectly without any pseudo_family passed to it.

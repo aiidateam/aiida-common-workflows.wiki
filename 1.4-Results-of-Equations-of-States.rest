@@ -340,9 +340,6 @@ Fe (non-magnetic)
 
 The range seems to cover the higher end - DFT predicts smaller lattice constants.
 Because there is no spin-polarisation the results here are mostly wrong.
-What interface should we use to turn spin-polarisation on/off? And should we do it
-automatically?
-Another options is to leave it on by default and by default bias it to the FM arrangment.
 
 ```
   21.38463 -1723.72659
@@ -353,6 +350,20 @@ Another options is to leave it on by default and by default bias it to the FM ar
   23.65959 -1723.57874
   24.11458 -1723.51139
 ```
+
+Fe (ferromagnetic)
+..................
+
+Obtained with moderate settings and `-s collinear`. The energies are lower than the non-spin polarised ones.
+There are some jiggling due to finite basis errors perhaps.
+
+  21.38463 -1724.55037
+  21.83962 -1724.59693
+  22.29461 -1724.62723
+  22.74960 -1724.63344
+  23.20459 -1724.63751
+  23.65959 -1724.65108
+  24.11458 -1724.62779
 
 GeTe
 ....

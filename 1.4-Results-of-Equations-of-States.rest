@@ -402,3 +402,50 @@ Silicon
 41.627 -214.2355179336
 42.427 -214.22111975648
 ```
+
+Quantum ESPRESSO
+----------------
+These results were obtained with the `fix/quantum-espresso` branch of `aiida-common-workflows` and `feature/input-protocols` of `aiida-quantumespresso` which has not been merged yet, but when it will, it will be released with `aiida-quantumespresso==3.3.0`.
+
+Silicon
+.......
+Ran as `aiida-common-workflows launch eos quantum_espresso -S 1757 --spin-type none --relaxation-type atoms -d`
+```
+38.4384  -310.64
+39.2563  -310.668
+40.0741  -310.684
+40.892   -310.69
+41.7098  -310.687
+42.5276  -310.675
+43.3455  -310.656
+```
+
+Aluminum
+........
+Ran as `aiida-common-workflows launch eos quantum_espresso -S 1756 --spin-type collinear --relaxation-type atoms -d`
+```
+61.9925  -2149.73
+63.3115  -2149.76
+64.6305  -2149.78
+65.9494  -2149.79
+67.2684  -2149.79
+68.5874  -2149.78
+69.9064  -2149.76
+```
+
+Iron ferromagnetic
+..................
+Ran as `aiida-common-workflows launch eos quantum_espresso -S 1758 --spin-type collinear --relaxation-type atoms -d`
+```
+
+```
+The current implementation does not allow for specifying an explicit ferromagnetic/anti-ferromagnetic configuration.
+The caller will have to manipulate the `StructureData` manually before passing it to the workchain.
+
+
+
+Germanium Telluride
+...................
+```
+```
+There is a bug in the `PwParser` that it seems to flag the calculation as not converged because the pressure is above the threshold, but that might just be due to `RelaxType.ATOMS_SHAPE`.

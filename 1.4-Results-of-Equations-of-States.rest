@@ -355,8 +355,10 @@ Fe (ferromagnetic)
 ..................
 
 Obtained with moderate settings and `-s collinear`. The energies are lower than the non-spin polarised ones.
-There are some jiggling due to finite basis errors perhaps.
+There are some jiggling due to finite basis errors perhaps. Also, the point sampling at the `moderate` setting
+is not sufficient for metallic Fe. The EOS launch command should also support passing `eletronic_type`.
 
+```
   21.38463 -1724.55037
   21.83962 -1724.59693
   22.29461 -1724.62723
@@ -364,6 +366,7 @@ There are some jiggling due to finite basis errors perhaps.
   23.20459 -1724.63751
   23.65959 -1724.65108
   24.11458 -1724.62779
+```
 
 GeTe
 ....

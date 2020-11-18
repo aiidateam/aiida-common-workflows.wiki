@@ -423,7 +423,7 @@ These results were obtained with the `fix/quantum-espresso` branch of `aiida-com
 
 Silicon
 .......
-Ran as `aiida-common-workflows launch eos quantum_espresso -S 1757 --spin-type none --relaxation-type atoms -d`
+Ran as ``aiida-common-workflows launch eos quantum_espresso -S 1757 --spin-type none --relaxation-type atoms -d``
 ```
 38.4384  -310.64
 39.2563  -310.668
@@ -436,7 +436,7 @@ Ran as `aiida-common-workflows launch eos quantum_espresso -S 1757 --spin-type n
 
 Aluminum
 ........
-Ran as `aiida-common-workflows launch eos quantum_espresso -S 1756 --spin-type collinear --relaxation-type atoms -d`
+Ran as ``aiida-common-workflows launch eos quantum_espresso -S 1756 --spin-type collinear --relaxation-type atoms -d``
 ```
 61.9925  -2149.73
 63.3115  -2149.76
@@ -449,7 +449,7 @@ Ran as `aiida-common-workflows launch eos quantum_espresso -S 1756 --spin-type c
 
 Iron ferromagnetic
 ..................
-Ran as `aiida-common-workflows launch eos quantum_espresso -S 1758 --spin-type collinear --relaxation-type atoms -d`
+Ran as ``aiida-common-workflows launch eos quantum_espresso -S 1758 --spin-type collinear --relaxation-type atoms -d``
 ```
 21.3846       -8959.92
 21.8396       -8959.96
@@ -460,12 +460,12 @@ Ran as `aiida-common-workflows launch eos quantum_espresso -S 1758 --spin-type c
 24.1146       -8959.92
 ```
 The current implementation does not allow for specifying an explicit ferromagnetic/anti-ferromagnetic configuration.
-The caller will have to manipulate the `StructureData` manually before passing it to the workchain.
+The caller will have to manipulate the ``StructureData`` manually before passing it to the workchain.
 
 
 Germanium Telluride
 ...................
-Ran as `aiida-common-workflows launch eos quantum_espresso -S 1759 --spin-type none --relaxation-type atoms_shape -d`
+Ran as ``aiida-common-workflows launch eos quantum_espresso -S 1759 --spin-type none --relaxation-type atoms_shape -d``
 ```
 51.9527       -3267.58
 53.058        -3267.6

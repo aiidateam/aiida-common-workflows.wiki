@@ -419,7 +419,7 @@ Silicon
 
 Quantum ESPRESSO
 ----------------
-These results were obtained with the `fix/quantum-espresso` branch of `aiida-common-workflows` and `feature/input-protocols` of `aiida-quantumespresso` which has not been merged yet, but when it will, it will be released with `aiida-quantumespresso==3.3.0`.
+These results were obtained with the ``fix/quantum-espresso`` branch of ``aiida-common-workflows`` and ``feature/input-protocols`` of ``aiida-quantumespresso`` which has not been merged yet, but when it will, it will be released with ``aiida-quantumespresso==3.3.0``.
 
 Silicon
 .......

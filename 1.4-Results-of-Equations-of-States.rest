@@ -402,6 +402,25 @@ BigDFT
 ------
 still running/fixing issues. As BigDFT nos not handle non orthorhombic cells yet, Si for example has to be transformed in a 8 atoms cell, and volume will be obviously different. Transformation has been implemented using PyBigDFT and the generator (push soon, when results are good), but only works for hexagonal and rhombohedral cells with 60° angles (GeTe will have to wait Sirius integration). Al is currently running as well.
 
+```
+Silicone
+153.75378 -31.503813764691
+157.02514 -31.507250426947
+160.29650 -31.509079522238
+163.56780 -31.509461441231
+166.83921 -31.508541257724
+170.11057 -31.506450362136
+173.38193 -31.503307868594
+
+61.99249 -8.2936192306533
+63.31147 -8.2948911573143
+64.63047 -8.2955829460353
+65.94944 -8.295761016699
+67.26843 -8.295495321303
+68.58744 -8.2948327158828
+69.90642 -8.2938052618821
+```
+
 CP2K
 ----
 

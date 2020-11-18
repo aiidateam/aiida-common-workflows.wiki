@@ -404,6 +404,7 @@ still running/fixing issues. As BigDFT nos not handle non orthorhombic cells yet
 
 Silicon
 .......
+supercell with 8 atoms
 ```
 153.75378 -31.503813764691
 157.02514 -31.507250426947

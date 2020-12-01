@@ -2,18 +2,22 @@ The first working example of a common interface among different plugins for the 
 
 We agreed that the relaxation should produce the following mandatory outputs:
 
-* **relaxed_structure** (valid_type=StructureData).
-  The structure obtained after the relaxation, all cell dimensions and atomic positions are in Ångstrom.
-
 * **forces** (valid_type=ArrayData). The final forces on all atoms in eV/Å.
 
 * **total_energy** (valid_type=Float). Total energy in eV. The total energy is not necessarily defined in a code-independent way (or with a properly defined zero). At least we should make sure that the quantity returned is such that its partial derivative with respect to the change of the coordinate i of atom j is the i-th coordinate of the force on the atom j. Thanks to the input argument "previous_workchain" we also sorted the problem of not having comparable energies at different volumes. In fact, energies obtained running calculations at different volumes with protocols, might not be comparable. For instance, the number of k-points might be chosen by the protocol to have a constant density of k-points in reciprocal space. Therefore, the k-point grid might depend on the volume (resulting, for instance, in equations of states with discontinuities if, as it is always the case, we are not perfectly converged - Issue `#14 <https://github.com/aiidateam/aiida-common-workflows/issues/14>`_). The "previous_workchain" input triggers some logic to overcome the problem, as explained in the corresponding section of this page. It is important to warn the users that, when comparison of energies is required, the input "previous_workchain" must be used.
+
+* **relaxed_structure** (valid_type=StructureData).
+  The structure obtained after the relaxation, all cell dimensions and atomic positions are in Ångstrom. This output
+  is mandatory for each case except if the relaxation is selected to be None. We agreed in fact to support also single point
+  calculations through this common interface.
 
 Some supported optional outputs are:
 
 * **stress** (valid_type=ArrayData). The final stress tensor in eV/Å^3.
 
 * **trajectory** (valid_type=TrajectoryData). The TrajectoryData is a flexible aiida data type that allows to include other quantities on top of the coordinates. We agreed that, for the moment, the `trajectory` output should contain the coordinates, the cell and, optionally, the total energy for each step. All cell dimensions and atomic positions are in Ångstrom. (Issue `#2 <https://github.com/aiidateam/aiida-common-workflows/issues/2>`_)
+
+* **total_magnetization** (valid_type=Float). Total magnetization in Bohr magnetons. 
 
 Therefore, each plugin developer needs to implement a WorkChain that returns the above outputs with the correct link name (at least the mandatory outputs, optionally the others). To facilitate the task, a `CommonRelaxWorkChain <https://github.com/aiidateam/aiida-common-workflows/blob/master/aiida_common_workflows/workflows/relax/workchain.py>`_
 metaclass has been produced. It sets the outputs and it requires to define the attribute `_process_class`. This attribute should contain the AiiDA process that is designed to perform the relaxation.

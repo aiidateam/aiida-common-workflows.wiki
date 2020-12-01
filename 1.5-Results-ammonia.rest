@@ -1,3 +1,6 @@
+**THIS PAGE IS NO MORE MAINTAINED AND WILL BE SOON DELETED**
+============================================================
+
 We collect here the results on the relaxation of ammonia (NH3) in the two forms: pyramidal (absolute minima) and planar. The quantity of interest is the difference in energy between the two configurations. The initial structures can be found in ``common/data``.
 It is not necessary to obtain these data through the common interface, the exercise is important to understand if we encounter some difficulties. Therefore report problems as well if you encounter some.
 

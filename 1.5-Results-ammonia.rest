@@ -249,4 +249,35 @@ Total energy: ``-324.82667 eV``
 Energy difference
 .................
 
-**0.220 eV**
+
+Fleur
+-----
+I have no experience with molecules. Due to the large box, the convergence is quite slow. The protocols are not so good for molecules, the 'precise' case seem to be hard to reach.
+Also to calculate them just separate would lead to different FLAPW parameters making the total energies not accurate comparable.
+Therefore, I would need to run this more careful (enforce parameters), talk to people who know what is right there, one could use a different functional and prob loosen the force and distance criteria.
+Relaxation failed, because in FLAPW the spheres around the atoms are not allowed to overlap and in both relaxation cases the relax workflow runs into this, still having reduced the radii (which are already small) to a certain extent. All standard PBE.
+
+
+Pyramidal
+.........
+
+Distance matrix as reported by `ase` 
+
+H-N-H angles
+
+
+Total energy unreleaxed: ``-1538.0487635591 eV``
+
+Planar
+......
+
+Distance matrix as reported by `ase` 
+H-N-H angles
+
+
+Total energy unreleaxed: ``-1537.5266316594 eV`` 
+
+Energy difference
+.................
+unreleaxed **0,522 eV**
+

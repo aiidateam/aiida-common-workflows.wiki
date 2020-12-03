@@ -166,3 +166,29 @@ CP2K
 ....
 No additional steps are required to run the `Cp2kRelaxWorkChain`.
 
+
+Abinit
+......
+It seems the common workflow is not installed on the Quantum Mobile. 
+```
+git clone https://github.com/aiidateam/aiida-common-workflows.git
+cd aiida-common-workflows
+pip install -e.
+```
+
+This should install everything needed for abinit including aiida-pseudo. 
+
+Now we need to download and install the pseudopotential for Abinit:
+```
+aiida-pseudo install family -D 'nc-sr-04_pbe_standard' -T pseudo.family.psp8 -F gztar  http://www.pseudo-dojo.org/pseudos/nc-sr-04_pbe_standard_psp8.tgz 'nc-sr-04_pbe_standard_psp8'
+aiida-pseudo install family -D 'nc-fr-04_pbe_standard' -T pseudo.family.psp8 -F gztar  http://www.pseudo-dojo.org/pseudos/nc-fr-04_pbe_standard_psp8.tgz 'nc-fr-04_pbe_standard_psp8'
+```
+and then it is working and one can do:
+```
+aiida-common-workflows launch eos abinit -S Si -p precise
+```
+
+
+
+
+

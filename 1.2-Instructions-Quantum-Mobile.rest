@@ -183,6 +183,13 @@ Now we need to download and install the pseudopotential for Abinit:
 aiida-pseudo install family -D 'nc-sr-04_pbe_standard' -T pseudo.family.psp8 -F gztar  http://www.pseudo-dojo.org/pseudos/nc-sr-04_pbe_standard_psp8.tgz 'nc-sr-04_pbe_standard_psp8'
 aiida-pseudo install family -D 'nc-fr-04_pbe_standard' -T pseudo.family.psp8 -F gztar  http://www.pseudo-dojo.org/pseudos/nc-fr-04_pbe_standard_psp8.tgz 'nc-fr-04_pbe_standard_psp8'
 ```
+New since aiida-pseudo v0.4
+```
+aiida-pseudo install pseudo-dojo
+aiida-pseudo install pseudo-dojo -r FR
+```
+
+
 
 Important: Abinit requires a lot of stack so do:
 ```

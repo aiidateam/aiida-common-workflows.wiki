@@ -177,7 +177,7 @@ Description           CASTEP 19.1.1 Compiled locally
 Default plugin        castep.castep
 Type                  remote
 Remote machine        localhost
-Remote absolute       /home/max/CASTEP-19.11/bin/bin/linux_x86_64_gfortran7.0--mpi/castep.mpi
+Remote absolute       /home/max/CASTEP-19.11/bin/linux_x86_64_gfortran7.0--mpi/castep.mpi
 Prepend text          No prepend text
 Append text           No append text
 ```

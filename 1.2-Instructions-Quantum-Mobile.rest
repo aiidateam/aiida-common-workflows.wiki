@@ -116,26 +116,26 @@ That is all that is necessary to run the `QuantumEspressoRelaxWorkChain`.
 CASTEP
 ......
 
-CASTEP and NMR CASTEP can be obtained under a cost-free worldwide source code license for academic use ( http://www.castep.org/CASTEP/GettingCASTEP). Below are instruction for compiling CASTEP on Quantum Mobile.
+CASTEP and NMR CASTEP can be obtained under a cost-free worldwide source code license for academic use ( http://www.castep.org/CASTEP/GettingCASTEP). Below are instructions for compiling CASTEP on Quantum Mobile.
 
-First, untar the source distribution (example here for the 19.1.1 version):
+First, obtain the source archive file, here the file name is `CASTEP-19.11.tar.gz`. Place the file at the `$HOME` folder, then paste the following into the terminal:
 
 ```
+cat > install-castep.sh << EOF 
+set -e
+set -x
 tar zxvf CASTEP-19.11.tar.gz
 cd CASTEP-19.11
+make FFT=fftw3 COMMS_ARCH=mpi SUBARCH=mpi TARGETCPU=host -j `nproc`
+make FFT=fftw3 COMMS_ARCH=mpi SUBARCH=mpi TARGETCPU=host -j `nproc` install
+EOF
+bash install-castep.sh
 ```
 
-then use the following command to compile the parallel version:
-```
-make FFT=fftw3 COMMS_ARCH=mpi SUBARCH=mpi TARGETCPU=portable castep 
-```
+During the compilation, the terminal will prompt for confirming the path to the FFTW library, press *Enter* to use the default option.
+For the installation, the program will prompt again to confirm if a new directory should be created. Please answer *Yes*.
 
-Use the following command to install the compiled binary:
-```
-make FFT=fftw3 COMMS_ARCH=mpi SUBARCH=mpi TARGETCPU=portable install-castep 
-```
-
-The resulting binary will be placed inside the directory ``bin/linux_x86_64_gfortran7.0--mpi`` relative to the root folder.
+The resulting binary will be placed inside the directory ``/home/max/CASTEP-19.11/bin/linux_x86_64_gfortran7.0--mpi``.
 
 Once done, set up the `Code` with AiiDA using the `verdi code setup` command with the following options:
 

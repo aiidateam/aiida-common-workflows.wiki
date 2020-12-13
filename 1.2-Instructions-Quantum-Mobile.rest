@@ -116,6 +116,22 @@ That is all that is necessary to run the `QuantumEspressoRelaxWorkChain`.
 CASTEP
 ......
 
+Plugin installation
+-------------------
+
+The plugin can be installed using:
+```
+pip install git+https://github.com/zhubonan/aiida-castep.git
+reentry scan -r aiida
+```
+
+The latest development version should work.
+
+Note that the repository has been migrated from GitLab to GitHub, however, a new release has not been made with the new project home and the plugin-registry still points to the old GitLab link.
+
+Code installation
+-----------------
+
 CASTEP and NMR CASTEP can be obtained under a cost-free worldwide source code license for academic use ( http://www.castep.org/CASTEP/GettingCASTEP). Below are instructions for compiling CASTEP on Quantum Mobile.
 
 First, obtain the source archive file, here the file name is `CASTEP-19.11.tar.gz`. Place the file at the `$HOME` folder, then paste the following into the terminal:
@@ -137,11 +153,27 @@ For the installation, the program will prompt again to confirm if a new director
 
 The resulting binary will be placed inside the directory ``/home/max/CASTEP-19.11/bin/linux_x86_64_gfortran7.0--mpi``.
 
-Once done, set up the `Code` with AiiDA using the `verdi code setup` command with the following options:
+Setup the code by pasting the following command:
+
+```
+cat > castep-code.yaml << EOF
+label: castep-19.1.1
+description: CASTEP 19.1.1 Compiled locally
+input_plugin: castep.castep
+on_computer: True
+computer: localhost
+remote_abs_path: /home/max/CASTEP-19.11/bin/bin/linux_x86_64_gfortran7.0--mpi/castep.mpi
+prepend_text: ''
+append_text: ''
+EOF
+verdi code setup --config castep-code.yaml
+```
+
+Once done, `verdi code show castep-19.1.1@localhost` command should show the following options:
 
 ```
 Label                 castep-19.1.1
-Description           CASTEP 19.1.1 Compiled on Quantum Mobile
+Description           CASTEP 19.1.1 Compiled locally
 Default plugin        castep.castep
 Type                  remote
 Remote machine        localhost
@@ -150,16 +182,9 @@ Prepend text          No prepend text
 Append text           No append text
 ```
 
-Note for pseudopotentials: CASTEP uses on-the-fly generated pseudopotentials and ship with a built-in library of generation settings. The ``CastepRelaxInputGenerator`` will insert the necessary pseudopotential families into AiiDA database on-demand.
+Some remarks regarding pseudopotentials: CASTEP uses on-the-fly generated pseudopotentials and includes a built-in library of generation settings. The ``CastepRelaxInputGenerator`` will insert the necessary pseudopotential families into the AiiDA database on-demand.
 
-The plugin can be installed using:
-```
-pip install git+https://github.com/zhubonan/aiida-castep.git
-```
 
-The latest development version should work.
-
-Note that the repository has been migrated from GitLab to GitHub, however, a new release has not been made with the new project home and the plugin-registry still points to the old GitLab link.
 
 
 CP2K

@@ -1,3 +1,6 @@
+**THIS PAGE IS NO MORE MAINTAINED AND WILL BE SOON DELETED**
+============================================================
+
 Developers are invited to report here the set of instructions their implementation needs in order to set up all the necessary data (for instance pseudo potential), with the correct recipe (for instance name of the pseudo family to upload in the database) in order to have a working environment for their implementation. This set of instructions will become an ansible set for QuantumMobile.
 We refer to **Quantum Mobile version 20.11.2a**.
 

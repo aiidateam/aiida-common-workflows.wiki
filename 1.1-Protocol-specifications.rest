@@ -5,8 +5,11 @@ Special protocol: verification-PBE-v1
 
 The "verification-PBE-v1" protocol is a protocol where kpoints and smearing has been agreed among all codes. In particular:
 
-* the kpoints set is generated from a distance of 0.06 1/Ang 
-* the smearing is a Fermi-Dirac smearing with broadening of 0.0045 Ry. 
+* the kpoints set is generated from a distance of 0.06 1/Ang along each direction in reciprocal space (and it must include Gamma) 
+* the smearing is a **Fermi-Dirac** smearing with broadening of 0.0045 Ry. 
+
+All other parameters are "as converged as possible" and depend on the code algorithms, basis sets, ...
+Some details are outlined below; note that not all codes have optimised these parameters for efficiency (i.e., some parameters might be more expensive than necessary to make sure they are converged).
 
 This protocol has used for the verification study in...(paper ref) and it is focused on precision rather than efficiency.
 
